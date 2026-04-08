@@ -1,19 +1,8 @@
 import { WorldDefinition } from './types';
 
-/**
- * World Loader
- *
- * Fetches a WorldDefinition from the backend.
- * Each world is loaded exactly once and treated as immutable.
- */
-
 const API_BASE = '/api';
 
 export class WorldLoader {
-  /**
-   * Fetches a world by its ID.
-   * Returns null if the world is not found.
-   */
   async load(worldId: string): Promise<WorldDefinition | null> {
     try {
       const response = await fetch(`${API_BASE}/world/${worldId}`);
@@ -34,29 +23,6 @@ export class WorldLoader {
     }
   }
 
-  /**
-   * Lists all available worlds.
-   */
-  async listWorlds(): Promise<WorldDefinition[]> {
-    try {
-      const response = await fetch(`${API_BASE}/world`);
-
-      if (!response.ok) {
-        throw new Error(`Failed to list worlds: ${response.status}`);
-      }
-
-      const data = await response.json();
-      return data.map((world: WorldDefinition) => this.freeze(world));
-    } catch (error) {
-      console.error('WorldLoader: Failed to list worlds', error);
-      throw error;
-    }
-  }
-
-  /**
-   * Creates a new world with user configuration.
-   * Accepts parameters that influence world generation.
-   */
   async createWorld(config?: {
     seed?: number;
     flowFieldType?: string;
@@ -90,9 +56,6 @@ export class WorldLoader {
     }
   }
 
-  /**
-   * Deep freezes a world definition to ensure immutability.
-   */
   private freeze(world: WorldDefinition): WorldDefinition {
     return Object.freeze({
       ...world,

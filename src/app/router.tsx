@@ -3,23 +3,15 @@ import { Routes, Route, useParams, Navigate, useNavigate } from 'react-router-do
 import { World, WorldLoader } from '../world';
 import { StartMenu, StartMenuChoices } from './StartMenu';
 
-/**
- * Instructions Overlay
- *
- * Shows control hints to the user. Fades out after a few seconds
- * or when the user starts interacting.
- */
 function InstructionsOverlay({ onDismiss }: { onDismiss: () => void }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Auto-fade after 8 seconds
     const timer = setTimeout(() => {
       setVisible(false);
       setTimeout(onDismiss, 500);
     }, 8000);
 
-    // Dismiss on any key press or click
     const handleInteraction = () => {
       setVisible(false);
       setTimeout(onDismiss, 500);
@@ -93,9 +85,6 @@ function Instruction({ keys, label }: { keys: string; label: string }) {
   );
 }
 
-/**
- * World View with instructions overlay.
- */
 function WorldView() {
   const { id } = useParams<{ id: string }>();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -173,9 +162,6 @@ function WorldView() {
   );
 }
 
-/**
- * Palette definitions for each choice.
- */
 const PALETTE_COLORS: Record<StartMenuChoices['palette'], string[]> = {
   warm: ['#e85a4f', '#e98074', '#d4a373', '#faedcd', '#ccd5ae'],
   cool: ['#4a6fa5', '#6b9ac4', '#97d8c4', '#b8b8d1', '#5b5ea6'],
@@ -184,18 +170,13 @@ const PALETTE_COLORS: Record<StartMenuChoices['palette'], string[]> = {
   monochrome: ['#f8f9fa', '#adb5bd', '#6c757d', '#495057', '#212529'],
 };
 
-/**
- * Derives world generation parameters from user's menu choices.
- */
 function deriveParametersFromChoices(choices: StartMenuChoices) {
-  // Intensity affects flow scale
   const intensitySettings = {
     low: { flowScale: 0.5, strength: 0.3 },
     medium: { flowScale: 1.0, strength: 0.5 },
     high: { flowScale: 1.8, strength: 0.8 },
   };
 
-  // Complexity affects density and layers
   const complexitySettings = {
     simple: { density: 0.4, flowComplexity: 0.2 },
     moderate: { density: 0.7, flowComplexity: 0.5 },
@@ -213,19 +194,11 @@ function deriveParametersFromChoices(choices: StartMenuChoices) {
     flowComplexity: complexity.flowComplexity,
     density: complexity.density,
     palette: palette,
-    // Lower fog for better visibility
     fogDensity: 0.015,
-    // Keep art at eye level
     verticalBias: 0.3,
   };
 }
 
-/**
- * World Creator
- *
- * Shows the start menu, then directly creates the world
- * based on the user's choices.
- */
 function WorldCreator() {
   const navigate = useNavigate();
   const [isCreating, setIsCreating] = useState(false);
@@ -249,7 +222,6 @@ function WorldCreator() {
         palette: params.palette,
       });
 
-      // Navigate directly to the new world
       navigate(`/world/${world.id}`, { replace: true });
     } catch (err) {
       console.error('Failed to create world:', err);

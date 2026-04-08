@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 
-/**
- * User choices from the start menu that influence world generation.
- */
 export interface StartMenuChoices {
   flowFieldType: 'PERLIN_NOISE' | 'CURL_NOISE' | 'SIMPLEX_NOISE' | 'VECTOR_NOISE' | 'RANDOM';
   intensity: 'low' | 'medium' | 'high';
@@ -42,11 +39,6 @@ const PALETTES = [
   { value: 'monochrome', label: 'Mono', description: 'Grayscale elegance' },
 ] as const;
 
-/**
- * Start Menu
- *
- * A minimal menu where users configure their generative art world.
- */
 export function StartMenu({ onStart }: StartMenuProps) {
   const [flowFieldType, setFlowFieldType] = useState<StartMenuChoices['flowFieldType'] | null>(null);
   const [intensity, setIntensity] = useState<StartMenuChoices['intensity'] | null>(null);

@@ -1,14 +1,3 @@
-/**
- * Noise Utilities
- *
- * Deterministic noise functions for generating continuous,
- * organic-feeling values across 2D and 3D space.
- */
-
-/**
- * Simplex noise implementation.
- * All operations are deterministic given the same inputs.
- */
 export class SimplexNoise {
   private perm: Uint8Array;
   private permMod12: Uint8Array;
@@ -33,7 +22,6 @@ export class SimplexNoise {
       source[i] = i;
     }
 
-    // Seeded shuffle
     let s = seed;
     for (let i = 255; i > 0; i--) {
       s = ((s * 1103515245 + 12345) & 0x7fffffff) >>> 0;
@@ -47,9 +35,6 @@ export class SimplexNoise {
     }
   }
 
-  /**
-   * 2D simplex noise. Returns value in range [-1, 1].
-   */
   noise2D(x: number, y: number): number {
     const { F2, G2, grad3 } = SimplexNoise;
 
@@ -106,9 +91,6 @@ export class SimplexNoise {
     return 70 * (n0 + n1 + n2);
   }
 
-  /**
-   * 3D simplex noise. Returns value in range [-1, 1].
-   */
   noise3D(x: number, y: number, z: number): number {
     const { F3, G3, grad3 } = SimplexNoise;
 
@@ -193,9 +175,6 @@ export class SimplexNoise {
     return 32 * (n0 + n1 + n2 + n3);
   }
 
-  /**
-   * Fractal brownian motion - layered noise for more organic feel.
-   */
   fbm2D(x: number, y: number, octaves = 4, lacunarity = 2, persistence = 0.5): number {
     let total = 0;
     let frequency = 1;
@@ -212,9 +191,6 @@ export class SimplexNoise {
     return total / maxValue;
   }
 
-  /**
-   * Fractal brownian motion in 3D.
-   */
   fbm3D(x: number, y: number, z: number, octaves = 4, lacunarity = 2, persistence = 0.5): number {
     let total = 0;
     let frequency = 1;
@@ -231,4 +207,3 @@ export class SimplexNoise {
     return total / maxValue;
   }
 }
-
